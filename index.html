@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>News GG Alpin ✿</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #0a0e17;
+    --bg-card: #111827;
+    --border: #1e293b;
+    --border-accent: #334155;
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-green: #22c55e;
+    --accent-red: #ef4444;
+    --accent-blue: #3b82f6;
+    --accent-amber: #f59e0b;
+    --accent-cyan: #06b6d4;
+    --accent-purple: #a855f7;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg-primary); color:var(--text-primary); font-family:'Outfit',sans-serif; overflow-x:hidden; }
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-track { background:var(--bg-primary); }
+  ::-webkit-scrollbar-thumb { background:var(--border-accent); border-radius:3px; }
+
+  .header { display:flex; align-items:center; justify-content:space-between; padding:10px 24px; border-bottom:1px solid var(--border); background:rgba(17,24,39,0.92); backdrop-filter:blur(12px); position:sticky; top:0; z-index:100; height:52px; }
+  .header-left { display:flex; align-items:center; gap:14px; }
+  .logo { font-size:17px; font-weight:700; color:var(--text-primary); display:flex; align-items:center; gap:8px; }
+  .status-badge { display:flex; align-items:center; gap:5px; padding:3px 10px; border-radius:20px; background:rgba(34,197,94,0.1); border:1px solid rgba(34,197,94,0.25); font-size:10px; font-weight:600; color:var(--accent-green); text-transform:uppercase; letter-spacing:0.5px; }
+  .status-dot { width:5px; height:5px; border-radius:50%; background:var(--accent-green); animation:pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .header-right { display:flex; align-items:center; gap:16px; }
+  .brief-btn { display:flex; align-items:center; gap:6px; padding:7px 16px; border:1px solid var(--accent-blue); border-radius:6px; background:rgba(59,130,246,0.1); color:var(--accent-blue); font-family:'Outfit',sans-serif; font-size:12px; font-weight:600; cursor:pointer; transition:all 0.3s; letter-spacing:0.5px; text-transform:uppercase; }
+  .brief-btn:hover { background:rgba(59,130,246,0.2); box-shadow:0 0 15px rgba(59,130,246,0.15); }
+  .brief-btn svg { width:14px; height:14px; }
+  .clock-block { text-align:right; }
+  .clock { font-family:'JetBrains Mono',monospace; font-size:16px; font-weight:500; letter-spacing:1px; }
+  .date-display { font-size:11px; color:var(--text-muted); }
+
+  .ticker-row { height:46px; border-bottom:1px solid var(--border); overflow:hidden; position:sticky; top:52px; z-index:99; background:var(--bg-card); }
+
+  .content { max-width:1600px; margin:0 auto; padding:16px 24px 40px; display:flex; flex-direction:column; gap:16px; }
+  .section-header { display:flex; align-items:center; justify-content:space-between; margin-top:8px; padding:0 4px; }
+  .section-label { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:1.5px; color:var(--text-muted); }
+
+  .card { background:var(--bg-card); border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+  .card-header { display:flex; align-items:center; justify-content:space-between; padding:10px 14px; border-bottom:1px solid var(--border); }
+  .card-title { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:1.2px; color:var(--text-secondary); display:flex; align-items:center; gap:6px; }
+  .card-header-actions { display:flex; align-items:center; gap:6px; }
+
+  .tag { padding:2px 7px; border-radius:3px; font-size:9px; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; }
+  .tag-live { background:var(--accent-red); color:white; animation:pulse 1.5s infinite; }
+  .tag-fin { background:rgba(59,130,246,0.15); color:var(--accent-blue); border:1px solid rgba(59,130,246,0.3); }
+  .tag-world { background:rgba(6,182,212,0.15); color:var(--accent-cyan); border:1px solid rgba(6,182,212,0.3); }
+  .tag-crypto { background:rgba(168,85,247,0.15); color:var(--accent-purple); border:1px solid rgba(168,85,247,0.3); }
+  .tag-sport { background:rgba(245,158,11,0.15); color:var(--accent-amber); border:1px solid rgba(245,158,11,0.3); }
+  .tag-fx { background:rgba(34,197,94,0.15); color:var(--accent-green); border:1px solid rgba(34,197,94,0.3); }
+
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+
+  .icon-btn { width:26px; height:26px; border-radius:5px; border:1px solid var(--border-accent); background:transparent; color:var(--text-secondary); font-size:14px; font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s; font-family:'JetBrains Mono',monospace; }
+  .icon-btn:hover { background:rgba(255,255,255,0.06); color:var(--text-primary); }
+  .icon-btn.add { border-color:rgba(34,197,94,0.4); color:var(--accent-green); }
+  .icon-btn.add:hover { background:rgba(34,197,94,0.1); }
+
+  /* NEWS */
+  .news-list { padding:10px 12px; display:flex; flex-direction:column; gap:8px; }
+  .news-item { padding:10px 12px; border-radius:6px; background:rgba(255,255,255,0.015); border-left:3px solid var(--accent-blue); transition:background 0.2s; }
+  .news-item:hover { background:rgba(255,255,255,0.04); }
+  .news-item.high-impact { border-left-color:var(--accent-red); }
+  .news-item.medium-impact { border-left-color:var(--accent-amber); }
+  .news-item.world { border-left-color:var(--accent-cyan); }
+  .news-meta { display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; }
+  .news-source { font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.8px; }
+  .news-impact { font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:700; padding:1px 6px; border-radius:3px; }
+  .impact-high { background:rgba(239,68,68,0.15); color:var(--accent-red); }
+  .impact-medium { background:rgba(245,158,11,0.15); color:var(--accent-amber); }
+  .impact-low { background:rgba(34,197,94,0.15); color:var(--accent-green); }
+  .news-headline { font-size:13px; font-weight:500; color:var(--text-primary); line-height:1.4; }
+  .news-headline a { color:var(--text-primary); text-decoration:none; }
+  .news-headline a:hover { color:var(--accent-blue); }
+  .news-time { font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--text-muted); margin-top:4px; }
+  .news-loading { padding:20px; text-align:center; color:var(--text-muted); font-size:13px; }
+
+  /* SPORTS */
+  .sports-list { padding:10px 12px; display:flex; flex-direction:column; gap:10px; }
+  .sport-block { padding:10px 12px; border-radius:6px; background:rgba(255,255,255,0.015); position:relative; }
+  .sport-block-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
+  .sport-label { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:0.8px; color:var(--accent-amber); }
+  .sport-remove { width:20px; height:20px; border-radius:4px; border:1px solid rgba(239,68,68,0.3); background:transparent; color:var(--accent-red); font-size:12px; cursor:pointer; display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity 0.2s; }
+  .sport-block:hover .sport-remove { opacity:1; }
+  .sport-remove:hover { background:rgba(239,68,68,0.1); }
+  .sport-row { display:flex; justify-content:space-between; align-items:center; padding:4px 0; font-size:12px; }
+  .sport-info { color:var(--text-primary); }
+  .sport-value { font-family:'JetBrains Mono',monospace; font-weight:600; color:var(--accent-green); }
+  .sport-pending { color:var(--accent-amber); }
+  .sport-done { color:var(--text-muted); }
+
+  /* MODALS */
+  .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); backdrop-filter:blur(6px); z-index:300; align-items:center; justify-content:center; }
+  .modal-overlay.active { display:flex; }
+  .modal { background:var(--bg-card); border:1px solid var(--border-accent); border-radius:12px; padding:24px; width:500px; max-width:90vw; max-height:80vh; overflow-y:auto; }
+  .modal h3 { font-size:16px; font-weight:600; margin-bottom:4px; }
+  .modal p { font-size:12px; color:var(--text-muted); margin-bottom:16px; }
+  .modal-item { display:flex; align-items:center; justify-content:space-between; padding:8px 10px; border-radius:6px; background:rgba(255,255,255,0.02); margin-bottom:4px; }
+  .modal-item-name { font-size:13px; color:var(--text-primary); font-weight:500; }
+  .modal-item-desc { font-size:10px; color:var(--text-muted); }
+  .toggle-btn { padding:4px 12px; border-radius:4px; border:none; font-family:'Outfit',sans-serif; font-size:11px; font-weight:600; cursor:pointer; text-transform:uppercase; letter-spacing:0.5px; }
+  .toggle-btn.active { background:rgba(34,197,94,0.15); color:var(--accent-green); border:1px solid rgba(34,197,94,0.3); }
+  .toggle-btn.inactive { background:rgba(255,255,255,0.04); color:var(--text-muted); border:1px solid var(--border); }
+  .modal-close { width:100%; margin-top:16px; padding:10px; border:1px solid var(--border-accent); border-radius:6px; background:transparent; color:var(--text-secondary); font-family:'Outfit',sans-serif; font-size:13px; cursor:pointer; }
+  .modal-close:hover { background:rgba(255,255,255,0.04); color:var(--text-primary); }
+
+  /* BRIEF */
+  .brief-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); backdrop-filter:blur(8px); z-index:200; align-items:center; justify-content:center; }
+  .brief-overlay.active { display:flex; }
+  .brief-panel { background:var(--bg-card); border:1px solid var(--border-accent); border-radius:12px; padding:28px; max-width:700px; width:90%; text-align:center; }
+  .brief-panel h2 { font-size:18px; font-weight:600; margin-bottom:6px; color:var(--accent-cyan); }
+  .brief-panel > p { color:var(--text-secondary); font-size:13px; margin-bottom:20px; }
+  .brief-status { display:flex; align-items:center; justify-content:center; gap:10px; padding:14px; border-radius:8px; background:rgba(59,130,246,0.08); border:1px solid rgba(59,130,246,0.2); margin-bottom:16px; }
+  .brief-spinner { width:20px; height:20px; border:2px solid var(--border); border-top-color:var(--accent-blue); border-radius:50%; animation:spin 1s linear infinite; }
+  @keyframes spin { to{transform:rotate(360deg)} }
+  .brief-text-output { text-align:left; padding:14px; background:rgba(0,0,0,0.3); border-radius:6px; max-height:400px; overflow-y:auto; font-size:13px; line-height:1.7; color:var(--text-primary); display:none; }
+  .brief-actions { display:flex; gap:10px; justify-content:center; margin-top:16px; }
+  .brief-close,.brief-stop { padding:8px 20px; border-radius:6px; font-family:'Outfit',sans-serif; font-size:13px; cursor:pointer; }
+  .brief-close { border:1px solid var(--border-accent); background:transparent; color:var(--text-secondary); }
+  .brief-close:hover { background:rgba(255,255,255,0.05); color:var(--text-primary); }
+  .brief-stop { border:1px solid var(--accent-red); background:rgba(239,68,68,0.1); color:var(--accent-red); display:none; }
+
+  .footer { text-align:center; padding:20px; font-size:11px; color:var(--text-muted); border-top:1px solid var(--border); }
+  body::after { content:''; position:fixed; inset:0; pointer-events:none; opacity:0.012; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); z-index:9999; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-left">
+    <div class="logo">News GG Alpin <span style="font-size:20px">✿</span></div>
+    <div class="status-badge"><span class="status-dot"></span> EN DIRECT</div>
+  </div>
+  <div class="header-right">
+    <button class="brief-btn" onclick="openBrief()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+      Brief Matinal IA
+    </button>
+    <div class="clock-block">
+      <div class="clock" id="clock">--:--:--</div>
+      <div class="date-display" id="date">--</div>
+    </div>
+  </div>
+</header>
+
+<!-- TICKER TAPE (en dur, comme V3) -->
+<div class="ticker-row">
+  <div class="tradingview-widget-container">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+    {
+      "symbols": [
+        {"proName":"INDEX:SMI","title":"SMI"},
+        {"proName":"INDEX:CAC40","title":"CAC 40"},
+        {"proName":"SIX:NESN","title":"Nestlé"},
+        {"proName":"FOREXCOM:SPXUSD","title":"S&P 500"},
+        {"proName":"FOREXCOM:NSXUSD","title":"Nasdaq 100"},
+        {"proName":"INDEX:SX5E","title":"Euro Stoxx 50"},
+        {"proName":"INDEX:DAX","title":"DAX"},
+        {"proName":"FX_IDC:EURUSD","title":"EUR/USD"},
+        {"proName":"FX_IDC:EURCHF","title":"EUR/CHF"},
+        {"proName":"FX_IDC:USDCHF","title":"USD/CHF"},
+        {"proName":"BITSTAMP:BTCUSD","title":"Bitcoin"},
+        {"proName":"BITSTAMP:ETHUSD","title":"Ethereum"},
+        {"proName":"TVC:GOLD","title":"Or"},
+        {"proName":"TVC:SILVER","title":"Argent"},
+        {"proName":"NYMEX:CL1!","title":"Pétrole WTI"},
+        {"proName":"TVC:DXY","title":"Dollar Index"}
+      ],
+      "showSymbolLogo":true,"isTransparent":true,"displayMode":"adaptive","colorTheme":"dark","locale":"fr"
+    }
+    </script>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- NEWS EN TEMPS RÉEL -->
+  <div class="section-header"><div class="section-label">🔔 Actualités en temps réel</div></div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header"><div class="card-title">📊 News Financières — Top 5</div><span class="tag tag-fin">MARCHÉS</span></div>
+      <div class="card-body"><div class="news-list" id="newsFinance"><div class="news-loading">⏳ Chargement des news financières...</div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">🌍 News Globales — Top 5</div><span class="tag tag-world">MONDE</span></div>
+      <div class="card-body"><div class="news-list" id="newsGlobal"><div class="news-loading">⏳ Chargement des news globales...</div></div></div>
+    </div>
+  </div>
+
+  <!-- GRAPHIQUE PRINCIPAL (en dur, comme V3 — fonctionne parfaitement) -->
+  <div class="section-header"><div class="section-label">📈 Graphique interactif</div></div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">📈 Graphique Principal</div><span class="tag tag-live">LIVE</span></div>
+    <div class="card-body" style="height:550px;">
+      <div class="tradingview-widget-container" style="height:100%;width:100%">
+        <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+        {
+          "autosize":true,
+          "symbol":"INDEX:SMI",
+          "interval":"D",
+          "timezone":"Europe/Zurich",
+          "theme":"dark",
+          "style":"1",
+          "locale":"fr",
+          "backgroundColor":"rgba(17, 24, 39, 1)",
+          "gridColor":"rgba(30, 41, 59, 0.5)",
+          "allow_symbol_change":true,
+          "watchlist":["INDEX:SMI","INDEX:CAC40","SIX:NESN","FOREXCOM:SPXUSD","INDEX:SX5E","INDEX:DAX","BITSTAMP:BTCUSD","TVC:GOLD","NYMEX:CL1!","FX_IDC:EURCHF"],
+          "details":true,
+          "calendar":false,
+          "support_host":"https://www.tradingview.com"
+        }
+        </script>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEATMAPS + FOREX (en dur, comme V3) -->
+  <div class="section-header"><div class="section-label">🗺️ Vue macro</div></div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-header"><div class="card-title">🗺️ Heatmap Actions</div><span class="tag tag-fin">S&P 500</span></div>
+      <div class="card-body" style="height:320px;"><div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js" async>{"exchanges":[],"dataSource":"SPX500","grouping":"sector","blockSize":"market_cap_basic","blockColor":"change","locale":"fr","symbolUrl":"","colorTheme":"dark","hasTopBar":false,"isZoomEnabled":true,"hasSymbolTooltip":true,"isMonoSize":false,"width":"100%","height":"100%"}</script></div></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">₿ Heatmap Crypto</div><span class="tag tag-crypto">CRYPTO</span></div>
+      <div class="card-body" style="height:320px;"><div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-crypto-coins-heatmap.js" async>{"dataSource":"Crypto","blockSize":"market_cap_calc","blockColor":"change","locale":"fr","symbolUrl":"","colorTheme":"dark","hasTopBar":false,"isDataSetEnabled":false,"isZoomEnabled":false,"hasSymbolTooltip":true,"width":"100%","height":"100%"}</script></div></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">💱 Forex & Indices</div><span class="tag tag-fx">COTATIONS</span></div>
+      <div class="card-body" style="height:320px;"><div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>{"width":"100%","height":"100%","symbolsGroups":[{"name":"Forex","symbols":[{"name":"FX_IDC:EURUSD","displayName":"EUR/USD"},{"name":"FX_IDC:EURCHF","displayName":"EUR/CHF"},{"name":"FX_IDC:USDCHF","displayName":"USD/CHF"},{"name":"FX_IDC:GBPUSD","displayName":"GBP/USD"},{"name":"FX_IDC:USDJPY","displayName":"USD/JPY"}]},{"name":"Indices","symbols":[{"name":"INDEX:SMI","displayName":"SMI"},{"name":"INDEX:CAC40","displayName":"CAC 40"},{"name":"FOREXCOM:SPXUSD","displayName":"S&P 500"},{"name":"INDEX:DAX","displayName":"DAX"}]},{"name":"Matières premières","symbols":[{"name":"TVC:GOLD","displayName":"Or"},{"name":"TVC:SILVER","displayName":"Argent"},{"name":"NYMEX:CL1!","displayName":"Pétrole WTI"}]}],"showSymbolLogo":true,"isTransparent":true,"colorTheme":"dark","locale":"fr"}</script></div></div>
+    </div>
+  </div>
+
+  <!-- SPORTS + CALENDRIER -->
+  <div class="section-header">
+    <div class="section-label">🏆 Sports & Calendrier</div>
+    <button class="icon-btn add" onclick="openSportsModal()" title="Gérer les sports">+</button>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🏆 Résultats Sportifs</div>
+        <div class="card-header-actions"><button class="icon-btn add" onclick="openSportsModal()">+</button><span class="tag tag-sport">SCORES</span></div>
+      </div>
+      <div class="card-body"><div class="sports-list" id="sportsList"></div></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">📅 Calendrier Économique</div><span class="tag tag-fin">EVENTS</span></div>
+      <div class="card-body" style="height:420px;"><div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>{"colorTheme":"dark","isTransparent":true,"width":"100%","height":"100%","locale":"fr","importanceFilter":"0,1","countryFilter":"ch,eu,us,gb,jp,cn,de,fr"}</script></div></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">News GG Alpin ✿ — Données TradingView & RSS • Mise à jour : <span id="lastUpdate">--</span></div>
+
+<!-- SPORTS MODAL -->
+<div class="modal-overlay" id="sportsModal"><div class="modal"><h3>🏆 Gérer les sports suivis</h3><p>Active ou désactive les sports affichés.</p><div id="sportsToggleList"></div><button class="modal-close" onclick="closeSportsModal()">Fermer</button></div></div>
+
+<!-- BRIEF -->
+<div class="brief-overlay" id="briefOverlay">
+  <div class="brief-panel">
+    <h2>🎙️ Brief Matinal — News GG Alpin ✿</h2>
+    <p>Compilation des dernières news en temps réel...</p>
+    <div class="brief-status" id="briefStatus"><div class="brief-spinner"></div><span style="color:var(--accent-blue);font-size:13px">Récupération des flux en cours...</span></div>
+    <div class="brief-text-output" id="briefOutput"></div>
+    <div class="brief-actions">
+      <button class="brief-stop" id="briefStop" onclick="stopSpeech()">⏹ Arrêter</button>
+      <button class="brief-close" onclick="closeBrief()">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════
+// NEWS RSS EN TEMPS RÉEL
+// ═══════════════════════════════════════
+const RSS_PROXY = 'https://api.rss2json.com/v1/api.json?rss_url=';
+
+const FINANCE_FEEDS = [
+  { url:'https://fr.investing.com/rss/news_301.rss', source:'INVESTING.COM FR' },
+  { url:'https://www.easybourse.com/rss/news-all', source:'EASYBOURSE' },
+  { url:'https://bourse.lefigaro.fr/rss/figaro_bourse_valeurs.xml', source:'LE FIGARO BOURSE' },
+  { url:'https://www.abcbourse.com/rss/displaynewsrss', source:'ABC BOURSE' },
+  { url:'https://www.lemonde.fr/economie/rss_full.xml', source:'LE MONDE ÉCO' },
+];
+
+const GLOBAL_FEEDS = [
+  { url:'https://www.lemonde.fr/international/rss_full.xml', source:'LE MONDE' },
+  { url:'https://www.rfi.fr/fr/rss', source:'RFI' },
+  { url:'https://www.france24.com/fr/rss', source:'FRANCE 24' },
+  { url:'https://www.swissinfo.ch/fre/rss/news', source:'SWISSINFO' },
+  { url:'https://www.letemps.ch/rss', source:'LE TEMPS' },
+];
+
+let cachedFinanceNews = [];
+let cachedGlobalNews = [];
+
+function timeAgo(dateStr) {
+  const diff = Math.floor((new Date() - new Date(dateStr)) / 60000);
+  if (diff < 60) return `Il y a ${diff} min`;
+  if (diff < 1440) return `Il y a ${Math.floor(diff/60)}h`;
+  return `Il y a ${Math.floor(diff/1440)}j`;
+}
+
+function classifyImpact(title) {
+  const t = title.toLowerCase();
+  if (['fed ','bce ','taux','rate','crash','récession','recession','war','guerre','tariff','douane','sanction','crisis','crise','inflation','collapse','emergency','urgence','banque centrale','chute','krach','défaut','faillite','riposte','embargo','conflit'].some(k=>t.includes(k))) return 'high';
+  if (['earnings','résultat','bénéfice','oil','pétrole','gold','or ','bitcoin','crypto','gdp','pib','employment','emploi','chômage','trade','merger','acquisition','fusion','hausse','baisse','record','matières premières','dividende','introduction en bourse','ipo'].some(k=>t.includes(k))) return 'medium';
+  return 'low';
+}
+
+async function fetchFeed(feedUrl) {
+  try {
+    const r = await fetch(RSS_PROXY + encodeURIComponent(feedUrl));
+    const d = await r.json();
+    return (d.status === 'ok' && d.items) ? d.items : [];
+  } catch(e) { return []; }
+}
+
+async function loadNews() {
+  // Finance
+  const finAll = (await Promise.all(FINANCE_FEEDS.map(async f => {
+    const items = await fetchFeed(f.url);
+    return items.map(i => ({...i, feedSource: f.source}));
+  }))).flat().sort((a,b) => new Date(b.pubDate) - new Date(a.pubDate)).slice(0,5);
+  cachedFinanceNews = finAll;
+
+  const fc = document.getElementById('newsFinance');
+  fc.innerHTML = finAll.length ? finAll.map(item => {
+    const imp = classifyImpact(item.title);
+    return `<div class="news-item ${imp==='high'?'high-impact':imp==='medium'?'medium-impact':''}">
+      <div class="news-meta"><span class="news-source">${item.feedSource}</span>
+      <span class="news-impact ${imp==='high'?'impact-high':imp==='medium'?'impact-medium':'impact-low'}">${imp==='high'?'▲ Fort impact':imp==='medium'?'▲ Moyen':'→ Faible'}</span></div>
+      <div class="news-headline"><a href="${item.link}" target="_blank">${item.title}</a></div>
+      <div class="news-time">⏱ ${timeAgo(item.pubDate)}</div></div>`;
+  }).join('') : '<div class="news-loading">⚠️ Impossible de charger les news financières.</div>';
+
+  // Global
+  const globAll = (await Promise.all(GLOBAL_FEEDS.map(async f => {
+    const items = await fetchFeed(f.url);
+    return items.map(i => ({...i, feedSource: f.source}));
+  }))).flat().sort((a,b) => new Date(b.pubDate) - new Date(a.pubDate)).slice(0,5);
+  cachedGlobalNews = globAll;
+
+  const gc = document.getElementById('newsGlobal');
+  gc.innerHTML = globAll.length ? globAll.map(item =>
+    `<div class="news-item world"><div class="news-meta"><span class="news-source">${item.feedSource}</span></div>
+    <div class="news-headline"><a href="${item.link}" target="_blank">${item.title}</a></div>
+    <div class="news-time">⏱ ${timeAgo(item.pubDate)}</div></div>`
+  ).join('') : '<div class="news-loading">⚠️ Impossible de charger les news globales.</div>';
+}
+
+setInterval(loadNews, 10 * 60 * 1000);
+
+// ═══════════════════════════════════════
+// SPORTS MODULABLES
+// ═══════════════════════════════════════
+const ALL_SPORTS = [
+  {id:"tennis",icon:"🎾",label:"Tennis — ATP / WTA",season:"all",data:[{info:"ATP Monte-Carlo Masters",value:"En cours",cls:"sport-pending"},{info:"Sinner d. Djokovic",value:"6-4, 7-5",cls:"sport-value"}]},
+  {id:"f1",icon:"🏎️",label:"Formule 1",season:"all",data:[{info:"Prochain GP : Chine",value:"20 avril",cls:"sport-pending"},{info:"1. Verstappen",value:"110 pts",cls:"sport-value"}]},
+  {id:"hockey",icon:"🏒",label:"Hockey — National League",season:"winter",data:[{info:"ZSC Lions vs SC Bern",value:"4 - 2",cls:"sport-value"},{info:"Série demi-finale",value:"Lions mènent 3-1",cls:"sport-pending"}]},
+  {id:"ski",icon:"⛷️",label:"Ski Alpin — Coupe du Monde",season:"winter",data:[{info:"Saison 2025/26",value:"Terminée",cls:"sport-done"},{info:"1. Odermatt 🇨🇭",value:"1485 pts",cls:"sport-value"}]},
+  {id:"golf",icon:"⛳",label:"Golf — PGA Tour / Masters",season:"summer",data:[{info:"The Masters — Augusta",value:"En cours",cls:"sport-pending"},{info:"Leader : Scheffler -12",value:"R3",cls:"sport-value"}]},
+  {id:"football",icon:"⚽",label:"Football — Champions League",season:"all",data:[{info:"Prochaine journée",value:"À venir",cls:"sport-pending"}]},
+  {id:"nba",icon:"🏀",label:"NBA",season:"winter",data:[{info:"Playoffs",value:"À venir",cls:"sport-pending"}]},
+  {id:"cycling",icon:"🚴",label:"Cyclisme — Tour de France",season:"summer",data:[{info:"Départ",value:"Juillet",cls:"sport-pending"}]}
+];
+
+function loadActiveSports() { const s=localStorage.getItem('ggalpin_sports'); return s?JSON.parse(s):["tennis","f1","hockey","ski"]; }
+function saveActiveSports(ids) { localStorage.setItem('ggalpin_sports',JSON.stringify(ids)); }
+
+function renderSports() {
+  const ids=loadActiveSports(), c=document.getElementById('sportsList');
+  const active=ALL_SPORTS.filter(s=>ids.includes(s.id));
+  if(!active.length){c.innerHTML='<p style="padding:16px;color:var(--text-muted);text-align:center;font-size:13px">Aucun sport. Clique + pour en ajouter.</p>';return;}
+  c.innerHTML=active.map(s=>`<div class="sport-block"><div class="sport-block-header"><div class="sport-label">${s.icon} ${s.label}</div><button class="sport-remove" onclick="removeSport('${s.id}')">✕</button></div>${s.data.map(d=>`<div class="sport-row"><span class="sport-info">${d.info}</span><span class="${d.cls}">${d.value}</span></div>`).join('')}</div>`).join('');
+}
+
+function openSportsModal() {
+  const ids=loadActiveSports();
+  document.getElementById('sportsToggleList').innerHTML=ALL_SPORTS.map(s=>{
+    const on=ids.includes(s.id);
+    return `<div class="modal-item"><div><div class="modal-item-name">${s.icon} ${s.label}</div><div class="modal-item-desc">Saison : ${s.season==='all'?'Toute l\'année':s.season==='winter'?'Hiver':'Été'}</div></div><button class="toggle-btn ${on?'active':'inactive'}" onclick="toggleSport('${s.id}',this)">${on?'✓ Actif':'Ajouter'}</button></div>`;
+  }).join('');
+  document.getElementById('sportsModal').classList.add('active');
+}
+
+function toggleSport(id,btn) {
+  let ids=loadActiveSports();
+  if(ids.includes(id)){ids=ids.filter(i=>i!==id);btn.className='toggle-btn inactive';btn.textContent='Ajouter';}
+  else{ids.push(id);btn.className='toggle-btn active';btn.textContent='✓ Actif';}
+  saveActiveSports(ids);renderSports();
+}
+function removeSport(id){let ids=loadActiveSports();ids=ids.filter(i=>i!==id);saveActiveSports(ids);renderSports();}
+function closeSportsModal(){document.getElementById('sportsModal').classList.remove('active');}
+
+// ═══════════════════════════════════════
+// BRIEF MATINAL (news réelles)
+// ═══════════════════════════════════════
+function openBrief() {
+  document.getElementById('briefOverlay').classList.add('active');
+  document.getElementById('briefStatus').style.display='flex';
+  document.getElementById('briefOutput').style.display='none';
+  document.getElementById('briefStop').style.display='none';
+
+  setTimeout(()=>{
+    document.getElementById('briefStatus').style.display='none';
+    const output=document.getElementById('briefOutput');
+    output.style.display='block';
+    document.getElementById('briefStop').style.display='inline-block';
+
+    const dateStr=new Date().toLocaleDateString('fr-CH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    const finBrief=cachedFinanceNews.length ? cachedFinanceNews.map((n,i)=>`${i+1}. ${n.title}`).join('<br>') : 'Aucune news financière disponible.';
+    const globBrief=cachedGlobalNews.length ? cachedGlobalNews.map((n,i)=>`${i+1}. ${n.title}`).join('<br>') : 'Aucune news globale disponible.';
+    const ids=loadActiveSports();
+    let sportsBrief='';
+    ALL_SPORTS.filter(s=>ids.includes(s.id)).forEach(s=>{sportsBrief+=`${s.icon} ${s.label} : ${s.data.map(d=>`${d.info} — ${d.value}`).join(', ')}.<br>`;});
+    if(!sportsBrief) sportsBrief='Aucun sport suivi.';
+
+    output.innerHTML=`<p><strong>📊 Brief Matinal — ${dateStr}</strong></p><br><p><strong>🏦 News Financières :</strong><br>${finBrief}</p><br><p><strong>🌍 News Globales :</strong><br>${globBrief}</p><br><p><strong>🏆 Sports :</strong><br>${sportsBrief}</p>`;
+
+    if('speechSynthesis' in window){
+      const u=new SpeechSynthesisUtterance(output.innerText);
+      u.lang='fr-FR';u.rate=0.92;
+      const v=speechSynthesis.getVoices();const fr=v.find(x=>x.lang.startsWith('fr'));
+      if(fr)u.voice=fr;
+      u.onend=()=>{document.getElementById('briefStop').style.display='none';};
+      speechSynthesis.speak(u);
+    }
+  },3000);
+}
+
+function stopSpeech(){if('speechSynthesis' in window)speechSynthesis.cancel();document.getElementById('briefStop').style.display='none';}
+function closeBrief(){document.getElementById('briefOverlay').classList.remove('active');if('speechSynthesis' in window)speechSynthesis.cancel();}
+
+// ═══════════════════════════════════════
+// CLOCK & INIT
+// ═══════════════════════════════════════
+function updateClock(){
+  const now=new Date();
+  document.getElementById('clock').textContent=now.toLocaleTimeString('fr-CH',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const d=now.toLocaleDateString('fr-CH',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('date').textContent=d.charAt(0).toUpperCase()+d.slice(1);
+  document.getElementById('lastUpdate').textContent=now.toLocaleTimeString('fr-CH',{hour:'2-digit',minute:'2-digit'});
+}
+
+setInterval(updateClock,1000);
+updateClock();
+renderSports();
+loadNews();
+if('speechSynthesis' in window) speechSynthesis.onvoiceschanged=()=>{};
+</script>
+
+</body>
+</html>
